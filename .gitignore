@@ -1,24 +1,18 @@
-# Dependencies
 node_modules/
 .pnp
 .pnp.js
-
-# Environment & Secrets
 .env
 .env.local
 *.env
-
-# Builds
+data/
+*.db
+*.db-wal
+*.db-shm
 dist/
 build/
 .next/
-
-# Logs
-logs
+logs/
 *.log
-npm-debug.log*
-
-# System & Editor
 .DS_Store
 Thumbs.db
 .vscode/

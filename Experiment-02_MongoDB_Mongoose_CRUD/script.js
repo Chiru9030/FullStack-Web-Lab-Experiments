@@ -1,33 +1,30 @@
 const mongoose = require("mongoose");
 const User = require("./user");
 
-mongoose.connect("mongodb://localhost:27017/post");
-
 async function run() {
-    try {
-        console.log("Connected Successfully");
-
-        const newUser = await User.create({ name: "Ravi", age: 34, email: "ravi.test@example.com" });
-        console.log("User Created:", newUser);
-        const users = await User.find();
-        console.log("All Users:", users);
-        await User.updateOne({ name: "Ravi" }, { age: 40 });
-        console.log("User Updated");
-        await User.deleteOne({ name: "Ravi" });
-        console.log("User Deleted");
-
-        const userExists = await User.exists({ name: 'dd' });
-        console.log("User 'dd' exists:", userExists);
-
-    } catch (err) {
-        console.log(err);
-    } finally {
-        mongoose.connection.close();
+  const mongoUri = process.env.MONGO_URI;
+  if (!mongoUri) {
+    throw new Error("MONGO_URI environment variable is required.");
+  }
+  await mongoose.connect(mongoUri);
+  try {
+    const newUser = await User.create({ name: "Ravi", age: 34, email: "ravi.test@example.com" });
+    await User.updateOne({ _id: newUser._id }, { age: 40 });
+    const queried = await User.where("age").gte(18).limit(1).select("name");
+    if (queried.length > 0) {
+      await queried[0].save();
     }
+    await User.deleteOne({ _id: newUser._id });
+  } finally {
+    await mongoose.connection.close();
+  }
 }
 
-run();
+if (require.main === module) {
+  run().catch((err) => {
+    process.stderr.write(`Mongoose CRUD error: ${err.message}\n`);
+    process.exitCode = 1;
+  });
+}
 
-const user = await User.where('age').gte(18).where('name').equals('Woxsen uni').limit(1).select('name')
-user(0).bestFriend = 'Chiranjeevi'
-await user(0).save()
+module.exports = { run };

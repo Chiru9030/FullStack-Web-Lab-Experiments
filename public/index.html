@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Stack Web Lab Hub v1.0 | Express, Mongoose &amp; MERN</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Full-Stack Web &amp; Testing Lab Hub <span class="badge">v1.0.0 VERIFIED</span></h1>
+      <p class="subtitle">Exp-01 Express/EJS Routing &bull; Exp-02 Strict Even-Age Schema Validator &bull; Exp-07/08 MERN API</p>
+    </div>
+    <div class="pills">
+      <span class="pill">EJS Posts: <strong id="countPosts">0</strong></span>
+      <span class="pill">Schema Users: <strong id="countUsers">0</strong></span>
+      <span class="pill">MERN Contacts: <strong id="countContacts">0</strong></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel auth-panel">
+      <div class="auth-row">
+        <label for="apiKeyInput">Lab Hub API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="Enter LAB_API_KEY" autocomplete="off" />
+        <button id="authBtn" type="button" class="btn primary">Unlock Lab Runner</button>
+        <span id="authStatus" class="status-text">Locked</span>
+      </div>
+    </section>
+
+    <div class="grid-three">
+      <section class="panel">
+        <h2>Exp 01: Express + EJS Route Renderer</h2>
+        <div class="field"><label for="postTitleInput">Blockpost Title</label><input id="postTitleInput" value="Middleware Pipelines in Express 5" /></div>
+        <div class="field"><label for="postAuthorInput">Author</label><input id="postAuthorInput" value="Chiranjeevi M." /></div>
+        <button id="exp1Btn" type="button" class="btn primary full-btn">Render &amp; Save EJS Post</button>
+        <ul id="postsList" class="item-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Exp 02: Mongoose Even-Age Schema Guard</h2>
+        <div class="field"><label for="userNameInput">Student Name</label><input id="userNameInput" value="Ananya Sharma" /></div>
+        <div class="field"><label for="userAgeInput">Even Age (18-60)</label><input id="userAgeInput" type="number" value="24" /></div>
+        <div class="field"><label for="userEmailInput">University Email (10-30 chars)</label><input id="userEmailInput" value="ananya.dev@woxsen.edu" /></div>
+        <button id="exp2Btn" type="button" class="btn green full-btn">Validate &amp; Persist Record</button>
+        <ul id="usersList" class="item-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Exp 07-08: MERN React-to-Node Dispatch</h2>
+        <div class="field"><label for="contactNameInput">Contact Name</label><input id="contactNameInput" value="Prof. R. Kannan" /></div>
+        <div class="field"><label for="contactEmailInput">Email</label><input id="contactEmailInput" value="kannan.r@campus.edu" /></div>
+        <div class="field"><label for="contactTopicInput">Integration Topic</label><input id="contactTopicInput" value="React 19 Router REST Sync Lab" /></div>
+        <button id="exp7Btn" type="button" class="btn accent full-btn">Submit MERN Contact</button>
+        <ul id="contactsList" class="item-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

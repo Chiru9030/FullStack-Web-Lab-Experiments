@@ -1,0 +1,17 @@
+{
+  "name": "fullstack-web-lab-hub",
+  "version": "1.0.0",
+  "description": "Production Full-Stack Web Lab Hub unifying Express/EJS Routing, Mongoose Schema Validation, and MERN Integration.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-timeout=15000 tests/*.test.js Experiment-02_MongoDB_Mongoose_CRUD/test/*.test.js Experiment-07-08_MERN_React_Node_Integration/backend/test/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "pino": "^9.6.0",
+    "zod": "^3.24.2"
+  }
+}

@@ -1,13 +1,13 @@
 {
   "name": "blade",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Experiment 01 Express Routing and EJS Views",
+  "main": "server.js",
   "scripts": {
-    "devstart": "nodemon server.js"
+    "start": "node server.js",
+    "test": "node --test --test-timeout=15000 test/*.test.js"
   },
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "ejs": "^4.0.1",
     "express": "^5.2.1"

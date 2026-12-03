@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: fullstack-web-lab-hub
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LAB_API_KEY
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /tmp/fullstack_lab.db

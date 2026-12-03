@@ -1,0 +1,22 @@
+services:
+  lab-hub:
+    build: .
+    container_name: fullstack-web-lab-hub
+    read_only: true
+    user: "1000:1000"
+    env_file:
+      - .env
+    ports:
+      - "8097:8097"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - lab_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+volumes:
+  lab_data:

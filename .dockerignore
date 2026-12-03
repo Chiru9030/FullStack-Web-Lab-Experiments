@@ -1,0 +1,8 @@
+.git
+node_modules
+.env
+data
+docs
+*.db
+Experiment-*/node_modules
+Experiment-*/frontend/node_modules
